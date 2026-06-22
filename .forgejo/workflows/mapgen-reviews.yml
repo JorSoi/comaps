@@ -34,6 +34,7 @@ jobs:
         image: postgis/postgis:${{ env.POSTGIS_VERSION }}
         volumes:
           - /mnt/4tbexternal/reviews/data/postgis:/var/lib/postgresql
+          - /mnt/4tbexternal/osm-planet:/home/planet
         ports:
           - "5432:5432"
         options: >-

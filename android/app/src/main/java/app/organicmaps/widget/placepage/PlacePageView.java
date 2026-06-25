@@ -716,16 +716,14 @@ public class PlacePageView extends Fragment
         getLocalizedFeatureType(getContext(), mMapObject.getMetadata(Metadata.MetadataType.FMD_WHEELCHAIR));
     refreshMetadataOrHide(wheelchair, mWheelchair, mTvWheelchair);
 
-    final String capacityDisabled =
-              getLocalizedFeatureType(getContext(), mMapObject.getMetadata(Metadata.MetadataType.FMD_CAPACITY_DISABLED));
+    final String capacityDisabled = mMapObject.getMetadata(Metadata.MetadataType.FMD_CAPACITY_DISABLED);
       refreshMetadataOrHide(switch (capacityDisabled) {
           case "yes" -> getString(R.string.capacity_disabled_yes);
           case "no" -> getString(R.string.capacity_disabled_no);
           default -> getString(R.string.capacity_disabled, capacityDisabled);
       }, mCapacityDisabled, mTvCapacityDisabled);
 
-      final String capacityCharging =
-              getLocalizedFeatureType(getContext(), mMapObject.getMetadata(Metadata.MetadataType.FMD_CAPACITY_CHARGING));
+      final String capacityCharging = mMapObject.getMetadata(Metadata.MetadataType.FMD_CAPACITY_CHARGING);
       refreshMetadataOrHide(switch (capacityCharging) {
           case "yes" -> getString(R.string.capacity_disabled_yes);
           case "no" -> getString(R.string.capacity_disabled_no);
